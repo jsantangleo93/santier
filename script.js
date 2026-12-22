@@ -3,9 +3,14 @@ const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const byId = id => PRODUCTS.find(p => p.id === id);
 const priceOf = p => p.price == null ? "Price on request" : `$${p.price}`;
 
-/* Bag, remembered between visits when the browser allows it */
+/* Bag, remembered between visits when the browser allows it.
+   Saved lines are only kept if they still match the catalogue. */
+const validLine = l => {
+  const p = byId(l?.id);
+  return p && p.colours.includes(l.colour) && p.sizes.includes(l.size) && Number.isInteger(l.qty) && l.qty > 0;
+};
 let bag = [];
-try { bag = (JSON.parse(localStorage.getItem("santier-bag")) || []).filter(l => byId(l.id)); } catch {}
+try { bag = (JSON.parse(localStorage.getItem("santier-bag")) || []).filter(validLine); } catch {}
 const saveBag = () => { try { localStorage.setItem("santier-bag", JSON.stringify(bag)); } catch {} };
 
 /* Every photo in images/ has a 540px-wide copy in images/small/ */
