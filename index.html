@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Santier | A world of style</title>
+<meta name="description" content="Suzani jackets, beaded capes and velvet from around the world. Carefully curated by Santier for those who love to stand out.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -20 120 120'%3E%3Cpath fill='%23e5127d' d='M4 36C18 24 34 8 48 8c6 0 10 5 13 7 4-3 9-8 16-7 15 2 29 16 39 25-12 1-20 3-28 5-12-2-20 2-28 2-8-1-16-5-28-2-10 1-20 0-28-2zM10 43c14 2 24 0 34 1 8 2 14 4 20 3 10-1 22-4 48-7-10 17-28 33-50 34-24 0-40-15-52-31z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Familjen+Grotesk:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<svg width="0" height="0" class="defs" aria-hidden="true">
+  <defs>
+    <mask id="creases" maskUnits="userSpaceOnUse" x="0" y="0" width="120" height="80">
+      <rect width="120" height="80" fill="#fff"/>
+      <g fill="none" stroke="#000" stroke-linecap="round" stroke-width="1.3">
+        <path d="M22 26q4 5 3 10M31 18q4 8 3 17M40 13q3 9 2 20M49 11q2 11 1 24M60 19q1 9 0 18M71 12q-2 12-1 24M80 12q-3 9-2 22M89 17q-3 8-3 18M99 24q-3 5-3 10"/>
+        <path d="M24 46q1 7 6 13M34 45q1 11 7 20M45 47q0 12 5 23M56 49q0 12 2 22M67 48q0 12-2 23M78 46q-1 12-7 23M89 44q-2 10-9 19M99 43q-3 7-9 13"/>
+      </g>
+    </mask>
+    <symbol id="kiss" viewBox="0 0 120 80">
+      <g mask="url(#creases)" fill="currentColor">
+        <path d="M4 36C18 24 34 8 48 8c6 0 10 5 13 7 4-3 9-8 16-7 15 2 29 16 39 25-12 1-20 3-28 5-12-2-20 2-28 2-8-1-16-5-28-2-10 1-20 0-28-2z"/>
+        <path d="M10 43c14 2 24 0 34 1 8 2 14 4 20 3 10-1 22-4 48-7-10 17-28 33-50 34-24 0-40-15-52-31z"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar">
+  <button class="menu-btn" type="button" data-open="menu">Menu</button>
+  <a class="logo" href="#/" aria-label="Santier, home"><span>SANTIER</span><svg aria-hidden="true"><use href="#kiss"/></svg></a>
+  <nav class="nav" aria-label="Main">
+    <a href="#/shop/jackets">Jackets</a>
+    <a href="#/shop/capes">Capes</a>
+    <a href="#/shop/tops">Tops and knits</a>
+    <a href="#/story">Our story</a>
+  </nav>
+  <button class="bag-btn" type="button" data-open="bag">Bag <span class="count" data-count>0</span></button>
+</header>
+
+<main id="main" tabindex="-1">
+  <div id="home">
+    <section class="hero">
+      <div class="hero-text">
+        <h1>Ordinary was never really our thing<svg class="hero-kiss" aria-hidden="true"><use href="#kiss"/></svg></h1>
+        <p>Suzani jackets, beaded capes and velvet, found around the world and picked for people who love to stand out.</p>
+        <a class="btn btn-light" href="#/shop/all">Shop the collection</a>
+      </div>
+      <a class="hero-photo" href="#/piece/printed-velvet-jacket">
+        <img src="images/marigold.jpg" width="1080" height="1440" fetchpriority="high" alt="Marigold velvet jacket covered in pink, red and blue flowers, worn against a green brick wall">
+        <span class="tag">Printed velvet jacket, marigold</span>
+      </a>
+    </section>
+
+    <section class="shop" id="shop" aria-labelledby="shop-h">
+      <div class="shop-head">
+        <h2 id="shop-h">Pick your statement</h2>
+        <div class="filters" role="group" aria-label="Filter pieces">
+          <button type="button" data-filter="all">Everything</button>
+          <button type="button" data-filter="jackets">Jackets</button>
+          <button type="button" data-filter="capes">Capes</button>
+          <button type="button" data-filter="tops">Tops and knits</button>
+        </div>
+      </div>
+      <ul class="grid" id="grid"></ul>
+    </section>
+
+    <section class="lining" aria-labelledby="lining-h">
+      <img src="images/butterflies.jpg" width="720" height="1280" loading="lazy" alt="Butterfly Suzani jackets laid on grass, one open to show its orange striped lining">
+      <div class="stripes">
+        <div class="label">
+          <h2 id="lining-h">The inside is half the fun</h2>
+          <p>Our butterfly Suzanis open up to bright stripes. Our quilted velvets reverse completely, so one jacket is really two.</p>
+          <a class="btn" href="#/piece/butterfly-suzani">See the butterfly Suzani</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="ways" aria-labelledby="ways-h">
+      <h2 id="ways-h">One cape, endless ways to wear it</h2>
+      <div class="ways-row">
+        <figure><img src="images/cape-black.jpg" width="1080" height="1440" loading="lazy" alt="Black beaded cape over a fur jacket"><figcaption>Throw it over a jacket</figcaption></figure>
+        <figure><img src="images/cape-satin.jpg" width="720" height="1280" loading="lazy" alt="Black beaded cape over a satin blouse"><figcaption>Layer it over satin</figcaption></figure>
+        <figure><img src="images/capes-street.jpg" width="1080" height="1429" loading="lazy" alt="Black and silver beaded capes worn with denim in New York"><figcaption>Dress up your denim</figcaption></figure>
+      </div>
+      <a class="btn" href="#/shop/capes">Shop capes</a>
+    </section>
+
+    <section class="story" id="story" aria-labelledby="story-h">
+      <div class="story-text">
+        <h2 id="story-h">A world of style</h2>
+        <p>Santier is a small collection of unique fashion finds from around the world. Every piece is chosen by hand for its print, its texture and the reaction it gets when you walk into a room.</p>
+        <p>We think clothes should start conversations. If someone stops you to ask where you got your jacket, we did our job.</p>
+        <p><a class="link" href="https://www.instagram.com/santier_santier" target="_blank" rel="noopener">Follow along on Instagram</a></p>
+      </div>
+      <figure><img src="images/florence.jpg" width="1080" height="810" loading="lazy" alt="Navy Suzani jacket worn in front of a carved wooden door in Florence"><figcaption>The navy Suzani in Florence</figcaption></figure>
+    </section>
+  </div>
+
+  <div id="piece" hidden></div>
+</main>
+
+<footer class="foot">
+  <a class="logo logo-big" href="#/" aria-label="Santier, home"><span>SANTIER</span><svg aria-hidden="true"><use href="#kiss"/></svg></a>
+  <div class="foot-row">
+    <p>Carefully curated. Globally inspired.</p>
+    <nav aria-label="Social">
+      <a href="https://www.instagram.com/santier_santier" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.tiktok.com/@santier40" target="_blank" rel="noopener">TikTok</a>
+    </nav>
+    <p>Design preview, not yet open for orders</p>
+  </div>
+</footer>
+
+<dialog class="drawer" id="bag" aria-labelledby="bag-h">
+  <div class="drawer-in">
+    <div class="drawer-head"><h2 id="bag-h">Your bag</h2><button type="button" data-close>Close</button></div>
+    <div id="bag-body"></div>
+  </div>
+</dialog>
+
+<dialog class="drawer drawer-left" id="menu" aria-label="Menu">
+  <div class="drawer-in">
+    <div class="drawer-head"><h2>Menu</h2><button type="button" data-close>Close</button></div>
+    <nav class="menu-nav" aria-label="Menu">
+      <a href="#/shop/all">Everything</a>
+      <a href="#/shop/jackets">Jackets</a>
+      <a href="#/shop/capes">Capes</a>
+      <a href="#/shop/tops">Tops and knits</a>
+      <a href="#/story">Our story</a>
+    </nav>
+  </div>
+</dialog>
+
+<div class="sr" role="status" id="status"></div>
+<script src="products.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
