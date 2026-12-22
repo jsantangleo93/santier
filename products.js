@@ -2,6 +2,12 @@
    price: null shows "Price on request". Put a number (e.g. 180) to show a price.
    sizes and colours are placeholders until Santier confirms them. */
 const SIZES = ["S", "M", "L", "XL"];
+const ONE_SIZE = ["One size"];
+
+/* Shop categories. Each piece's "type" is one of these keys. */
+const TYPES = { jackets: "Jackets", capes: "Capes", tops: "Tops and knits" };
+
+const INSTAGRAM = "https://www.instagram.com/santier_santier";
 
 const PRODUCTS = [
   {
@@ -16,10 +22,10 @@ const PRODUCTS = [
   },
   {
     id: "beaded-cape-black", name: "Beaded cape", type: "capes",
-    colours: ["Black"], price: null, sizes: ["One size"],
+    colours: ["Black"], price: null, sizes: ONE_SIZE,
     images: [
       { src: "images/cape-black.jpg", alt: "Black beaded cape with long fringe worn over a fur jacket", pos: "50% 30%" },
-      { src: "images/cape-satin.jpg", alt: "The black beaded cape worn over a dark satin blouse", pos: "50% 40%" }
+      { src: "images/cape-satin.jpg", w: 720, alt: "The black beaded cape worn over a dark satin blouse", pos: "50% 40%" }
     ],
     text: "Hand-beaded, with fringe that moves when you do. It takes any look from simple to unforgettable.",
     wear: "Over a jacket, over a plain sweater, or on its own for an evening out."
@@ -34,7 +40,7 @@ const PRODUCTS = [
   {
     id: "butterfly-suzani", name: "Butterfly Suzani jacket", type: "jackets",
     colours: ["Rust", "Emerald", "Mustard", "Camel"], price: null, sizes: SIZES,
-    images: [{ src: "images/butterflies.jpg", alt: "Four velvet jackets embroidered with butterflies, one open to show an orange striped lining", pos: "50% 50%" }],
+    images: [{ src: "images/butterflies.jpg", w: 720, alt: "Four velvet jackets embroidered with butterflies, one open to show an orange striped lining", pos: "50% 50%" }],
     text: "Big embroidered butterflies on velvet, with a striped lining that is just as loud. Colorful, artistic, unexpected.",
     wear: "Open, so people see the stripes."
   },
@@ -50,23 +56,23 @@ const PRODUCTS = [
     colours: ["Emerald", "Apricot", "Coral", "Magenta"], price: null, sizes: SIZES,
     images: [
       { src: "images/velvet-green.jpg", alt: "Emerald quilted velvet jacket with printed cuffs turned back, worn with jeans", pos: "50% 40%" },
-      { src: "images/velvet-rack.jpg", alt: "A rail of quilted velvet jackets from apricot through coral to magenta", pos: "50% 60%" }
+      { src: "images/velvet-rack.jpg", w: 720, alt: "A rail of quilted velvet jackets from apricot through coral to magenta", pos: "50% 60%" }
     ],
     text: "Quilted velvet in deep, rich jewel tones. Turn it inside out and you have a second jacket.",
     wear: "Velvet side out, cuffs rolled to show the print. Then swap."
   },
   {
     id: "knit-neck-warmer", name: "Knit neck warmer", type: "tops",
-    colours: ["Olive"], price: null, sizes: ["One size"],
+    colours: ["Olive"], price: null, sizes: ONE_SIZE,
     images: [{ src: "images/neckwarmer.jpg", alt: "Olive ribbed knit neck warmer with one sleeve, worn over a camel coat", pos: "50% 45%" }],
     text: "The perfect finishing touch. All the comfort of a big scarf, with nothing to wrap or lose.",
     wear: "Over a coat you already love."
   },
   {
     id: "beaded-cape-silver", name: "Beaded cape", type: "capes", feature: true,
-    colours: ["Silver"], price: null, sizes: ["One size"],
+    colours: ["Silver"], price: null, sizes: ONE_SIZE,
     images: [
-      { src: "images/cape-silver.jpg", alt: "Silver beaded cape with a high neck and long fringe, worn with black trousers", pos: "50% 42%" },
+      { src: "images/cape-silver.jpg", w: 720, alt: "Silver beaded cape with a high neck and long fringe, worn with black trousers", pos: "50% 42%" },
       { src: "images/capes-street.jpg", alt: "Two women wearing black and silver beaded capes with denim on a New York street", pos: "50% 40%" }
     ],
     text: "Hand-beaded silver scallops and a curtain of fringe. A little drama, a lot of style.",

@@ -8,22 +8,37 @@ let bag = [];
 try { bag = (JSON.parse(localStorage.getItem("santier-bag")) || []).filter(l => byId(l.id)); } catch {}
 const saveBag = () => { try { localStorage.setItem("santier-bag", JSON.stringify(bag)); } catch {} };
 
-const photo = (im, cls = "") =>
-  `<img class="${cls}" src="${im.src}" alt="${im.alt}" loading="lazy" style="object-position:${im.pos}${im.zoom ? `;transform:scale(${im.zoom});transform-origin:${im.pos}` : ""}">`;
+/* Every photo in images/ has a 540px-wide copy in images/small/ */
+const photo = (im, { cls = "", sizes = "(max-width: 960px) 50vw, 25vw", eager = false } = {}) => {
+  const zoom = im.zoom ? `transform:scale(${im.zoom});transform-origin:${im.pos}` : "";
+  const small = im.src.replace("images/", "images/small/");
+  return `<img class="${cls}" srcset="${small} 540w, ${im.src} ${im.w || 1080}w" sizes="${sizes}" src="${im.src}"
+    alt="${im.alt}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} style="object-position:${im.pos};${zoom}">`;
+};
 
-const card = (p, big) => `
+/* Touch screens never see the second photo on hover, so don't load it there */
+const canHover = matchMedia("(hover: hover)").matches;
+
+const card = (p, big) => {
+  const sizes = big ? "(max-width: 960px) 100vw, 50vw" : undefined;
+  const second = canHover && p.images[1];
+  return `
   <li class="card${big ? " big" : ""}">
     <a href="#/piece/${p.id}">
-      <div class="pic">${photo(p.images[0])}${p.images[1] ? photo({ ...p.images[1], alt: "" }, "alt") : ""}</div>
+      <div class="pic">${photo(p.images[0], { sizes })}${second ? photo({ ...second, alt: "" }, { cls: "alt", sizes }) : ""}</div>
       <h3>${p.name}</h3>
       <p>${p.colours.length > 1 ? `${p.colours.length} colors` : p.colours[0]}</p>
       <p>${priceOf(p)}</p>
     </a>
   </li>`;
+};
 
 function showGrid(type) {
+  const grid = $("#grid");
+  if (grid.dataset.type === type) return;
+  grid.dataset.type = type;
   const list = type === "all" ? PRODUCTS : PRODUCTS.filter(p => p.type === type);
-  $("#grid").innerHTML = list.map(p => card(p, type === "all" && p.feature)).join("");
+  grid.innerHTML = list.map(p => card(p, type === "all" && p.feature)).join("");
   $$("[data-filter]").forEach(b => b.setAttribute("aria-pressed", b.dataset.filter === type));
 }
 
@@ -35,9 +50,10 @@ const options = (name, legend, list) => `
 function showPiece(p) {
   const others = PRODUCTS.filter(o => o.id !== p.id);
   const more = [...others.filter(o => o.type === p.type), ...others.filter(o => o.type !== p.type)].slice(0, 4);
+  const sizes = p.images.length > 1 ? "(max-width: 720px) 90vw, 30vw" : "(max-width: 720px) 100vw, 60vw";
   $("#piece").innerHTML = `
     <article class="piece">
-      <div class="shots${p.images.length === 1 ? " one" : ""}">${p.images.map(im => `<div class="pic">${photo(im)}</div>`).join("")}</div>
+      <div class="shots">${p.images.map((im, i) => `<div class="pic">${photo(im, { sizes, eager: i === 0 })}</div>`).join("")}</div>
       <form class="info">
         <a class="back" href="#/shop/all">Back to everything</a>
         <h1>${p.name}</h1>
@@ -47,11 +63,11 @@ function showPiece(p) {
         ${options("colour", "Color", p.colours)}
         ${options("size", "Size", p.sizes)}
         <button class="btn">Add to bag</button>
-        <p><a class="link" href="https://www.instagram.com/santier_santier" target="_blank" rel="noopener">Ask us about this piece</a></p>
+        <p><a class="link" href="${INSTAGRAM}" target="_blank" rel="noopener">Ask us about this piece</a></p>
       </form>
     </article>
     <section class="more"><h2>More ways to stand out</h2><ul class="grid">${more.map(o => card(o)).join("")}</ul></section>`;
-  $("form", $("#piece")).addEventListener("submit", e => {
+  $("#piece form").addEventListener("submit", e => {
     e.preventDefault();
     const f = new FormData(e.target);
     addToBag(p, f.get("colour"), f.get("size"));
@@ -60,32 +76,63 @@ function showPiece(p) {
 
 function addToBag(p, colour, size) {
   const same = bag.find(l => l.id === p.id && l.colour === colour && l.size === size);
-  if (same) same.qty++; else bag.push({ id: p.id, colour, size, qty: 1 });
-  saveBag(); drawBag();
+  if (same) same.qty++;
+  else bag.push({ id: p.id, colour, size, qty: 1 });
+  saveBag();
+  drawBag();
   $("#status").textContent = `${p.name} added to bag`;
-  $$(".print").forEach(k => k.remove());
-  const pic = $("#piece .pic");
-  pic.insertAdjacentHTML("beforeend", `<svg class="print" aria-hidden="true"><use href="#kiss"/></svg>`);
-  $(".print", pic).addEventListener("animationend", e => e.currentTarget.remove());
+
   const btn = $("#piece .btn");
+  const pic = $("#piece .pic");
   btn.textContent = "Added to bag";
-  clearTimeout(addToBag.t);
-  addToBag.t = setTimeout(() => { btn.textContent = "Add to bag"; }, 1900);
+  $$(".print").forEach(k => k.remove());
+  pic.insertAdjacentHTML("beforeend", `<svg class="print" aria-hidden="true"><use href="#kiss"/></svg>`);
+  $(".print", pic).addEventListener("animationend", e => {
+    e.currentTarget.remove();
+    btn.textContent = "Add to bag";
+  });
 }
+
+const bagLine = (l, i) => {
+  const p = byId(l.id);
+  const qty = l.qty > 1 ? `, quantity ${l.qty}` : "";
+  return `
+  <div class="line">
+    <div class="pic">${photo({ ...p.images[0], alt: "" }, { sizes: "88px" })}</div>
+    <div>
+      <h3>${p.name}</h3>
+      <p>${l.colour}, ${l.size}${qty}</p>
+      <p>${priceOf(p)}</p>
+      <button type="button" data-remove="${i}" aria-label="Remove ${p.name}">Remove</button>
+    </div>
+  </div>`;
+};
 
 function drawBag() {
   const n = bag.reduce((t, l) => t + l.qty, 0);
   const c = $("[data-count]");
-  c.textContent = n; c.classList.toggle("has", n > 0);
-  $("#bag-body").innerHTML = !n
-    ? `<p class="empty">Nothing in here yet. Find something that gets people asking.</p><a class="btn" href="#/shop/all">Shop the collection</a>`
-    : bag.map((l, i) => {
-        const p = byId(l.id);
-        return `<div class="line"><div class="pic">${photo({ ...p.images[0], alt: "" })}</div><div>
-          <h3>${p.name}</h3><p>${l.colour}, ${l.size.toLowerCase() === "one size" ? "one size" : `size ${l.size}`}${l.qty > 1 ? `, quantity ${l.qty}` : ""}</p><p>${priceOf(p)}</p>
-          <button type="button" data-remove="${i}" aria-label="Remove ${p.name}">Remove</button></div></div>`;
-      }).join("") + `<p class="bag-note" role="status">Online checkout isn't open yet. For now, message us to order.</p>
-        <a class="btn" href="https://www.instagram.com/santier_santier" target="_blank" rel="noopener">Message us on Instagram</a>`;
+  c.textContent = n;
+  c.classList.toggle("has", n > 0);
+  if (!n) {
+    $("#bag-body").innerHTML = `
+      <p class="empty">Nothing in here yet. Find something that gets people asking.</p>
+      <a class="btn" href="#/shop/all">Shop the collection</a>`;
+    return;
+  }
+  $("#bag-body").innerHTML = `
+    ${bag.map(bagLine).join("")}
+    <p class="bag-note">Online checkout isn't open yet. For now, message us to order.</p>
+    <a class="btn" href="${INSTAGRAM}" target="_blank" rel="noopener">Message us on Instagram</a>`;
+}
+
+/* Fill the header, menu and filters from TYPES */
+function drawTypes() {
+  const types = Object.entries(TYPES);
+  $$("[data-type-links]").forEach(el => {
+    el.outerHTML = types.map(([key, label]) => `<a href="#/shop/${key}">${label}</a>`).join("");
+  });
+  $("#filters").innerHTML = [["all", "Everything"], ...types]
+    .map(([key, label]) => `<button type="button" data-filter="${key}">${label}</button>`).join("");
 }
 
 /* Routes: #/  #/shop/<type>  #/piece/<id>  #/story */
@@ -99,8 +146,7 @@ function route() {
   document.title = p ? `${p.name} | Santier` : "Santier | A world of style";
   if (p) { showPiece(p); scrollTo(0, 0); }
   else {
-    const type = view === "shop" && $(`[data-filter="${arg}"]`) ? arg : "all";
-    showGrid(type);
+    showGrid(view === "shop" && Object.hasOwn(TYPES, arg) ? arg : "all");
     if (view === "shop") $("#shop").scrollIntoView();
     else if (view === "story") $("#story").scrollIntoView();
     else scrollTo(0, 0);
@@ -123,5 +169,6 @@ document.addEventListener("click", e => {
   if (t.closest(".skip")) { e.preventDefault(); $("#main").focus(); }
 });
 addEventListener("hashchange", route);
+drawTypes();
 drawBag();
 route();

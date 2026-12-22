@@ -37,9 +37,7 @@
   <button class="menu-btn" type="button" data-open="menu">Menu</button>
   <a class="logo" href="#/" aria-label="Santier, home"><span>SANTIER</span><svg aria-hidden="true"><use href="#kiss"/></svg></a>
   <nav class="nav" aria-label="Main">
-    <a href="#/shop/jackets">Jackets</a>
-    <a href="#/shop/capes">Capes</a>
-    <a href="#/shop/tops">Tops and knits</a>
+    <span data-type-links></span>
     <a href="#/story">Our story</a>
   </nav>
   <button class="bag-btn" type="button" data-open="bag">Bag <span class="count" data-count>0</span></button>
@@ -62,12 +60,7 @@
     <section class="shop" id="shop" aria-labelledby="shop-h">
       <div class="shop-head">
         <h2 id="shop-h">Pick your statement</h2>
-        <div class="filters" role="group" aria-label="Filter pieces">
-          <button type="button" data-filter="all">Everything</button>
-          <button type="button" data-filter="jackets">Jackets</button>
-          <button type="button" data-filter="capes">Capes</button>
-          <button type="button" data-filter="tops">Tops and knits</button>
-        </div>
+        <div class="filters" id="filters" role="group" aria-label="Filter pieces"></div>
       </div>
       <ul class="grid" id="grid"></ul>
     </section>
@@ -86,9 +79,9 @@
     <section class="ways" aria-labelledby="ways-h">
       <h2 id="ways-h">One cape, endless ways to wear it</h2>
       <div class="ways-row">
-        <figure><img src="images/cape-black.jpg" width="1080" height="1440" loading="lazy" alt="Black beaded cape over a fur jacket"><figcaption>Throw it over a jacket</figcaption></figure>
-        <figure><img src="images/cape-satin.jpg" width="720" height="1280" loading="lazy" alt="Black beaded cape over a satin blouse"><figcaption>Layer it over satin</figcaption></figure>
-        <figure><img src="images/capes-street.jpg" width="1080" height="1429" loading="lazy" alt="Black and silver beaded capes worn with denim in New York"><figcaption>Dress up your denim</figcaption></figure>
+        <figure><img src="images/cape-black.jpg" srcset="images/small/cape-black.jpg 540w, images/cape-black.jpg 1080w" sizes="(max-width: 720px) 76vw, 33vw" width="1080" height="1440" loading="lazy" alt="Black beaded cape over a fur jacket"><figcaption>Throw it over a jacket</figcaption></figure>
+        <figure><img src="images/cape-satin.jpg" srcset="images/small/cape-satin.jpg 540w, images/cape-satin.jpg 720w" sizes="(max-width: 720px) 76vw, 33vw" width="720" height="1280" loading="lazy" alt="Black beaded cape over a satin blouse"><figcaption>Layer it over satin</figcaption></figure>
+        <figure><img src="images/capes-street.jpg" srcset="images/small/capes-street.jpg 540w, images/capes-street.jpg 1080w" sizes="(max-width: 720px) 76vw, 33vw" width="1080" height="1429" loading="lazy" alt="Black and silver beaded capes worn with denim in New York"><figcaption>Dress up your denim</figcaption></figure>
       </div>
       <a class="btn" href="#/shop/capes">Shop capes</a>
     </section>
@@ -131,9 +124,7 @@
     <div class="drawer-head"><h2>Menu</h2><button type="button" data-close>Close</button></div>
     <nav class="menu-nav" aria-label="Menu">
       <a href="#/shop/all">Everything</a>
-      <a href="#/shop/jackets">Jackets</a>
-      <a href="#/shop/capes">Capes</a>
-      <a href="#/shop/tops">Tops and knits</a>
+      <span data-type-links></span>
       <a href="#/story">Our story</a>
     </nav>
   </div>
