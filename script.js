@@ -9,15 +9,19 @@ const validLine = l => {
   const p = byId(l?.id);
   return p && p.colours.includes(l.colour) && p.sizes.includes(l.size) && Number.isInteger(l.qty) && l.qty > 0;
 };
-let bag = [];
-try { bag = (JSON.parse(localStorage.getItem("santier-bag")) || []).filter(validLine); } catch {}
+const loadBag = () => {
+  try { return (JSON.parse(localStorage.getItem("santier-bag")) || []).filter(validLine); } catch { return []; }
+};
+let bag = loadBag();
 const saveBag = () => { try { localStorage.setItem("santier-bag", JSON.stringify(bag)); } catch {} };
 
-/* Every photo in images/ has a 540px-wide copy in images/small/ */
+/* Every photo in images/ has a 540px-wide copy in images/small/.
+   "wide" photos are cropped to a tall box, so they need every pixel: always use the full file. */
 const photo = (im, { cls = "", sizes = "(max-width: 960px) 50vw, 25vw", eager = false } = {}) => {
   const zoom = im.zoom ? `transform:scale(${im.zoom});transform-origin:${im.pos}` : "";
   const small = im.src.replace("images/", "images/small/");
-  return `<img class="${cls}" srcset="${small} 540w, ${im.src} ${im.w || 1080}w" sizes="${sizes}" src="${im.src}"
+  const set = im.wide ? "" : `srcset="${small} 540w, ${im.src} ${im.w || 1080}w" sizes="${sizes}"`;
+  return `<img class="${cls}" ${set} src="${im.src}"
     alt="${im.alt}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} style="object-position:${im.pos};${zoom}">`;
 };
 
@@ -91,8 +95,11 @@ function addToBag(p, colour, size) {
   const pic = $("#piece .pic");
   btn.textContent = "Added to bag";
   $$(".print").forEach(k => k.remove());
-  pic.insertAdjacentHTML("beforeend", `<svg class="print" aria-hidden="true"><use href="#kiss"/></svg>`);
-  $(".print", pic).addEventListener("animationend", e => {
+  /* Stamp the photo, or the button when the photo has scrolled away (as on phones) */
+  const box = pic.getBoundingClientRect();
+  const target = box.top + box.height * .56 > 100 ? pic : btn;
+  target.insertAdjacentHTML("beforeend", `<svg class="print" aria-hidden="true"><use href="#kiss"/></svg>`);
+  $(".print", target).addEventListener("animationend", e => {
     e.currentTarget.remove();
     btn.textContent = "Add to bag";
   });
@@ -142,7 +149,15 @@ function drawTypes() {
 
 /* Routes: #/  #/shop/<type>  #/piece/<id>  #/story */
 let firstLoad = true;
+let viaLink = false;            // false when the visitor used Back or Forward
+let homeHash = location.hash;
+let left = null;                // where they were on the home view before opening a piece
+history.scrollRestoration = "manual";
+
 function route() {
+  const goingBack = !viaLink && !firstLoad;
+  viaLink = false;
+  if (!$("#home").hidden) left = { hash: homeHash, y: scrollY };
   $$("dialog[open]").forEach(d => d.close());
   const [, view, arg] = location.hash.split("/");
   const p = view === "piece" && byId(arg);
@@ -152,7 +167,9 @@ function route() {
   if (p) { showPiece(p); scrollTo(0, 0); }
   else {
     showGrid(view === "shop" && Object.hasOwn(TYPES, arg) ? arg : "all");
-    if (view === "shop") $("#shop").scrollIntoView();
+    homeHash = location.hash;
+    if (goingBack && left?.hash === homeHash) scrollTo(0, left.y);
+    else if (view === "shop") $("#shop").scrollIntoView();
     else if (view === "story") $("#story").scrollIntoView();
     else scrollTo(0, 0);
   }
@@ -166,14 +183,23 @@ document.addEventListener("click", e => {
   if (opener) return $("#" + opener.dataset.open).showModal();
   if (t.closest("[data-close]") || t.matches("dialog")) return t.closest("dialog").close();
   const f = t.closest("[data-filter]");
-  if (f) { history.replaceState(null, "", `#/shop/${f.dataset.filter}`); return showGrid(f.dataset.filter); }
+  if (f) {
+    homeHash = `#/shop/${f.dataset.filter}`;
+    history.replaceState(null, "", homeHash);
+    return showGrid(f.dataset.filter);
+  }
   const r = t.closest("[data-remove]");
   if (r) { bag.splice(+r.dataset.remove, 1); saveBag(); drawBag(); return $("#bag [data-close]").focus(); }
   const a = t.closest('a[href^="#/"]');
-  if (a && a.getAttribute("href") === location.hash) { e.preventDefault(); route(); }
+  if (a && !e.ctrlKey && !e.metaKey && !e.shiftKey) {
+    viaLink = true;
+    if (a.getAttribute("href") === location.hash) { e.preventDefault(); route(); }
+  }
   if (t.closest(".skip")) { e.preventDefault(); $("#main").focus(); }
 });
 addEventListener("hashchange", route);
+/* Another tab changed the bag */
+addEventListener("storage", e => { if (e.key === "santier-bag") { bag = loadBag(); drawBag(); } });
 drawTypes();
 drawBag();
 route();

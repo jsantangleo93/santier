@@ -119,8 +119,9 @@ legend { padding: 0; margin-bottom: .5rem; font-weight: 600; }
 .opts input:hover + span { border-color: var(--ink); }
 .opts input:checked + span { background: var(--ink); border-color: var(--ink); color: #fff; }
 .opts input:focus-visible + span { outline: 3px solid var(--kiss); outline-offset: 3px; }
-.info .btn { width: 100%; margin: 1.8rem 0 1rem; padding: 1.15rem; }
+.info .btn { position: relative; width: 100%; margin: 1.8rem 0 1rem; padding: 1.15rem; }
 .print { position: absolute; left: 50%; top: 56%; width: 46%; aspect-ratio: 3 / 2; margin: -15% 0 0 -23%; color: var(--kiss); transform: rotate(-14deg); pointer-events: none; animation: print 1.9s cubic-bezier(.2, .9, .3, 1) forwards; }
+.btn .print { left: auto; right: 1.25rem; top: 50%; width: 6rem; margin: -2rem 0 0; }
 @keyframes print { 0% { opacity: 0; transform: rotate(-26deg) scale(2); } 16%, 72% { opacity: .94; transform: rotate(-14deg) scale(1); } 100% { opacity: 0; transform: rotate(-14deg) scale(1); } }
 .more { padding: var(--gap) var(--gut) 0; }
 .more h2 { font-size: clamp(2rem, 3.6vw, 3.25rem); margin-bottom: 1.5rem; }

@@ -88,7 +88,7 @@ const PRODUCTS = [
   {
     id: "embroidered-suzani", name: "Embroidered Suzani jacket", type: "jackets",
     colours: ["Navy"], price: null, sizes: SIZES,
-    images: [{ src: "images/florence.jpg", alt: "Navy embroidered Suzani jacket worn with a denim skirt in a Florence doorway", pos: "53% 50%", zoom: 1.35 }],
+    images: [{ src: "images/florence.jpg", wide: true, alt: "Navy embroidered Suzani jacket worn with a denim skirt in a Florence doorway", pos: "53% 50%", zoom: 1.35 }],
     text: "Vibrant embroidery with a one-of-a-kind character. A conversation starter, wherever you land.",
     wear: "From cobblestones to a long outdoor lunch."
   }
